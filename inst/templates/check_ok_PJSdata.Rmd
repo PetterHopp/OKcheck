@@ -7,7 +7,7 @@ params:
     purpose: "ok_sykdom_art"
     aar: "`r as.numeric(format(Sys.Date(), '%Y')) - 1`"
     accept: "accept_always"
-title: "`r paste('Kontroll av PJS-data for:', params$purpose, params$aar)`"
+title: "`r paste('Kontroll av PJS-data for:', params$purpose, paste(unique(c(range(params$aar))), collapse = ' - '))`"
 ---
 ```{r set-options, echo=FALSE, cache=FALSE, clean=FALSE}
 options(width = 1000)
