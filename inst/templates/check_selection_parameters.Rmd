@@ -7,6 +7,7 @@ params:
   purpose: "ok_art_sykdom"
   aar: "`r as.numeric(format(Sys.Date(), '%Y')) - 1`"
   selection_parameters: 
+  selection_variabels: "`r c('hensikt', 'utbrudd', 'metode', 'analytt', 'art')"
 title: "`r paste('Kontroll av seleksjonsparameterne for:', params$purpose, paste(unique(c(range(params$aar))), collapse = ' - '))`"
 ---
 ```{r set_options, echo=FALSE, cache=FALSE, clean=FALSE}
@@ -60,7 +61,7 @@ if (inherits(raw_data, "data.frame")) {
 data_list <- lapply(data_list, as.data.frame)
 purpose <- params$purpose
 aar <- params$aar
-
+selection_variabels <- params$selection_variabels
 
 # selection_parameters should be a list built by NVIdb::set_disease_parameters or built similarly manually
 selection_parameters <- params$selection_parameters
@@ -226,6 +227,7 @@ heading = make_heading(
   aar = aar
 )
 
+if ("hensikt" %in% selection_variabels) {
 render_code_table(
   data_list = data_list,
   variable = "hensiktkode",
@@ -233,6 +235,7 @@ render_code_table(
   accepted = hensikt2select,
   excluded = hensikt2delete
 )
+}
 
 ```
 
@@ -245,13 +248,14 @@ heading = make_heading(
   aar = aar
 )
 
+if ("utbrudd" %in% selection_variabels) {
 render_code_table(
   data_list = data_list,
   variable = "utbruddnr",
   heading = heading,
   accepted = utbrudd2select
 )
-
+}
 ```
 
 <!-- Count metodekoder -->
@@ -263,17 +267,20 @@ heading = make_heading(
   aar = aar
 )
 
+if ("metode" %in% selection_variabels) {
 render_code_table(
   data_list = data_list,
   variable = "metodekode",
   heading = heading,
   accepted = metode2select
 )
+}
 
 ```
 
 <!-- Count konklusjonsanalyttkoder -->
 ```{r konkl_analyttkode, echo=FALSE}
+if ("analytt" %in% selection_variabels) {
 heading = make_heading(
   table_no = 4,
   variable_name = "Konklusjonsanalyttkoder",
@@ -288,11 +295,12 @@ render_code_table(
   accepted = analytt2select,
   excluded = analytt2delete
 )
-
+}
 ```
 
 <!-- Count resultatanalyttkoder -->
 ```{r res_analyttkode, echo=FALSE}
+if ("analytt" %in% selection_variabels) {
 heading = make_heading(
   table_no = 5,
   variable_name = "Resultatanalyttkoder",
@@ -307,11 +315,12 @@ render_code_table(
   accepted = analytt2select,
   excluded = analytt2delete
 )
-
+}
 ```
 
 <!-- Count artkoder -->
 ```{r artkode, echo=FALSE}
+if ("art" %in% selection_variabels) {
 heading = make_heading(
   table_no = 6,
   variable_name = "Artskoder",
@@ -360,7 +369,7 @@ render_code_table(
   accepted = analytt2select,
   excluded = analytt2delete
 )
-
+}
 ```
 
 
