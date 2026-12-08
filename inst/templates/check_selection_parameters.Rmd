@@ -7,7 +7,7 @@ params:
   purpose: "ok_art_sykdom"
   aar: "`r as.numeric(format(Sys.Date(), '%Y')) - 1`"
   selection_parameters: 
-  selection_variabels: "`r c('hensikt', 'utbrudd', 'metode', 'analytt', 'art')"
+  selection_variabels: "`r c('hensikt', 'utbrudd', 'metode', 'analytt', 'art')`"
 title: "`r paste('Kontroll av seleksjonsparameterne for:', params$purpose, paste(unique(c(range(params$aar))), collapse = ' - '))`"
 ---
 ```{r set_options, echo=FALSE, cache=FALSE, clean=FALSE}
